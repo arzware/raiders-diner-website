@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+  background: #050407;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; overflow-x: hidden; }
+::selection { background: #ff232b; color: white; }
+
+.burger-3d {
+  position: relative;
+  width: min(72vw, 300px);
+  height: 230px;
+  filter: drop-shadow(0 0 30px rgba(0, 167, 255, .45));
+  transform: perspective(900px) rotateX(8deg) rotateZ(-3deg);
+}
+
+.burger-3d span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  box-shadow: inset 0 -12px 18px rgba(0,0,0,.25), 0 18px 34px rgba(0,0,0,.42);
+}
+
+.burger-3d .bun.top {
+  top: 6px;
+  width: 250px;
+  height: 70px;
+  background: linear-gradient(180deg, #ffe1a8, #d97921);
+  border-radius: 85px 85px 28px 28px;
+}
+
+.burger-3d .cheese {
+  top: 78px;
+  width: 270px;
+  height: 34px;
+  background: linear-gradient(90deg, #ffd747, #ff8f1f);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 74% 45%, 58% 100%, 44% 42%, 28% 100%, 15% 44%, 0 100%);
+  border-radius: 18px;
+}
+
+.burger-3d .patty {
+  top: 105px;
+  width: 280px;
+  height: 48px;
+  background: linear-gradient(180deg, #3a130c, #120705);
+  box-shadow: 0 0 22px rgba(255, 35, 43, .35), inset 0 -10px 14px rgba(0,0,0,.45);
+}
+
+.burger-3d .lettuce {
+  top: 148px;
+  width: 265px;
+  height: 30px;
+  background: linear-gradient(90deg, #0fa25c, #72ee7d, #0fa25c);
+  clip-path: polygon(0 50%, 8% 20%, 18% 62%, 28% 22%, 39% 65%, 50% 20%, 62% 64%, 75% 18%, 86% 62%, 100% 40%, 100% 100%, 0 100%);
+}
+
+.burger-3d .bun.bottom {
+  bottom: 16px;
+  width: 245px;
+  height: 62px;
+  background: linear-gradient(180deg, #e8993e, #a94d16);
+  border-radius: 28px 28px 70px 70px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
